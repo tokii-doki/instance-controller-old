@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option go_package = "internal/rpc";
+
+message EventChannel {
+  string name = 1;
+}
+
+message Event {
+  string type = 1;
+  string channel = 2;
+  string uuid = 3;
+  string data = 4;
+}
+
+message SendStatus {}
+
+service Service {
+  rpc GetEvents(EventChannel) returns (stream Event) {}
+  rpc SendEvent(Event) returns (SendStatus) {}
+}
